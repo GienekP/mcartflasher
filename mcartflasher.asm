@@ -505,9 +505,11 @@ DETECT	ldx #$00
 		lda #$90
 		sta $AAAA	; 3rd 90->AAA
 		lda $A002	; A0=1 A1=0 A9=0
-		cmp #$D6	; 0xD6 (M29F800FB)
+		cmp #$58	; 0x58 (M29F800FB)
+		beq detok
+		cmp #$D6	; 0xD6 (M29F800FT)
 		bne @+
-		inc MFDTCT
+detok	inc MFDTCT
 @		lda #$F0
 		sta $A000
 		ldx #$00
